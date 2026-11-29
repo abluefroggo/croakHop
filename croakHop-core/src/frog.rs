@@ -1,5 +1,3 @@
-use crate::*;
-
 pub struct Frog {
     pub x: isize,
     pub y: isize,

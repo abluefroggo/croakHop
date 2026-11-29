@@ -37,20 +37,26 @@ pub fn to_idx(f: &Frog, p: &Pond) -> usize {
 }
 
 pub fn hop(f: &mut Frog, p: &Pond) -> () {
+    let rmx;
     f.x += f.dx;
-    if (f.x >= p.col as isize) {
-        f.x = p.col as isize - 1;
+    if f.x >= p.col as isize {
+        rmx = f.x - (p.col as isize - 1);
+        f.x = p.col as isize - 1 - rmx;
         f.dx = -f.dx;
-    } else if (f.x < 0) {
-        f.x = 0;
+    } else if f.x < 0 {
+        rmx = f.x.abs();
+        f.x = 0 + rmx;
         f.dx = -f.dx;
     }
+    let rmy;
     f.y += f.dy;
-    if (f.y >= p.row as isize) {
-        f.y = p.row as isize - 1;
+    if f.y >= p.row as isize {
+        rmy = f.y - (p.row as isize - 1);
+        f.y = p.row as isize - 1 - rmy;
         f.dy = -f.dy;
-    } else if (f.y < 0) {
-        f.y = 0;
+    } else if f.y < 0 {
+        rmy = f.y.abs();
+        f.y = 0 + rmy;
         f.dy = -f.dy;
     }
 }

@@ -1,2 +1,2 @@
-- [ ] flipping tile (frog changes what tile does)
+- [x] flipping tile (frog changes what tile does)
 - [ ] clap or something similar to make cli arguments cleaner

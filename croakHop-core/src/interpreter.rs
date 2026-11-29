@@ -176,7 +176,6 @@ impl Interpreter {
     }
 
     pub fn undo(&mut self) -> StepResult {
-        //Ill have to do this at some point ughhh
         StepResult::Continue
     }
 
