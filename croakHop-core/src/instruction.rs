@@ -1,5 +1,3 @@
-use crate::*;
-
 #[derive(Clone, Debug, Copy, PartialEq, Eq)]
 pub enum Instruction {
     Empty,
@@ -21,38 +19,42 @@ pub enum Instruction {
     OutputNum,
     OutputASCII,
     Halt,
+    Flipper,
 }
 
 impl Instruction {
-    pub fn from_char(ctile: char) -> Instruction {
+    pub fn from_char(ctile: char) -> Option<Instruction> {
         if ctile.is_ascii_digit() {
-            Instruction::Push(ctile as i64 - 48)
+            Some(Instruction::Push(ctile as i64 - 48))
         } else {
             match ctile {
-                '.' => Instruction::Empty,
-                '@' => Instruction::Turn,
-                '^' => Instruction::Up,
-                'v' => Instruction::Down,
-                '<' => Instruction::Left,
-                '>' => Instruction::Right,
-                'c' => Instruction::Accelerate,
-                ':' => Instruction::Duplicate,
-                's' => Instruction::Swap,
-                'x' => Instruction::Pop,
-                '+' => Instruction::Add,
-                '-' => Instruction::Subtract,
-                '*' => Instruction::Multiply,
-                '/' => Instruction::Divide,
-                '%' => Instruction::Modulo,
-                'p' => Instruction::OutputNum,
-                'a' => Instruction::OutputASCII,
-                '#' => Instruction::Halt,
-                _ => Instruction::Empty,
+                '.' => Some(Instruction::Empty),
+                '@' => Some(Instruction::Turn),
+                '^' => Some(Instruction::Up),
+                'v' => Some(Instruction::Down),
+                '<' => Some(Instruction::Left),
+                '>' => Some(Instruction::Right),
+                'c' => Some(Instruction::Accelerate),
+                ':' => Some(Instruction::Duplicate),
+                's' => Some(Instruction::Swap),
+                'x' => Some(Instruction::Pop),
+                '+' => Some(Instruction::Add),
+                '-' => Some(Instruction::Subtract),
+                '*' => Some(Instruction::Multiply),
+                '/' => Some(Instruction::Divide),
+                '%' => Some(Instruction::Modulo),
+                'p' => Some(Instruction::OutputNum),
+                'a' => Some(Instruction::OutputASCII),
+                '#' => Some(Instruction::Halt),
+                'o' => Some(Instruction::Empty),
+                'f' => Some(Instruction::Flipper),
+                _ => None,
             }
         }
     }
     pub fn to_char(ctile: Instruction) -> char {
         match ctile {
+            Instruction::Flipper => 'f',
             Instruction::Empty => '.',
             Instruction::Turn => '@',
             Instruction::Up => '^',

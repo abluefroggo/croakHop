@@ -12,7 +12,7 @@ Every hop, froggo goes through this process:
  - Hitting a corner reverses both direction axis.
  - When stack is empty frog defaults values to zero.
  - When a froggo has a velocity greater than one, will do destination only execution (for now :3)
- - Only one froggo and one starting square is allowed (for now :3)
+ - Only one froggo and one starting square is allowed (for now :3c)
 
  | Tile | Action |
 | :--- | :--- |
@@ -32,4 +32,5 @@ Every hop, froggo goes through this process:
 | '%' | frog returns the remainder of the last two values in stack, the second top value divided by the top value. If divisor is zero will preserve dividend. |
 | 'p' | frog belches (pops) out the last fly |
 | 'a' | frog belches (pops) out the last as its ASCII equivalent |
+| 'f' | frog flips the lilypad to the other side, revealing a turn tile |
 | '#' | frog is done eating and ends the run |

@@ -1,5 +1,4 @@
 use croakhop_core::*;
-use interpreter::Interpreter;
 use parser::parse_input;
 use std::env;
 use std::fs;

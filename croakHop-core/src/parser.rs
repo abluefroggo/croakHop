@@ -8,13 +8,21 @@ pub fn parse_input(inp: &str) -> Result<Pond, String> {
     let mut sx = 0;
     let mut sy = 0;
     let mut ln = 0;
-    let mut cn = 0;
+    let mut cn;
     let mut start_count = 0;
     let mut out: Vec<Instruction> = vec![];
     for l in lines {
         cn = 0;
         for ch in l.chars() {
-            out.push(Instruction::from_char(ch));
+            let i = Instruction::from_char(ch);
+            if i == None {
+                return Err(format!(
+                    "Invalid input ( ˶°ㅁ°) !! at row: {} col: {}",
+                    ln + 1,
+                    cn + 1
+                ));
+            }
+            out.push(i.unwrap());
             if (ch == 'o') {
                 start_count += 1;
                 sx = cn % c;
@@ -30,7 +38,7 @@ pub fn parse_input(inp: &str) -> Result<Pond, String> {
         }
         ln += 1;
     }
-    if r == 0 && c == 0 {
+    if r == 0 || c == 0 {
         return Err("Empty pond :c".to_string());
     }
     if start_count > 1 {

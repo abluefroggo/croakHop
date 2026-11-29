@@ -18,4 +18,13 @@ impl Frog {
             lp_stack: vec![],
         }
     }
+    pub fn new_at(x: isize, y: isize) -> Self {
+        Self {
+            x: x,
+            y: y,
+            dx: 1,
+            dy: 0,
+            lp_stack: vec![],
+        }
+    }
 }

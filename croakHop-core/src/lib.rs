@@ -7,13 +7,8 @@ pub mod pond;
 pub use crate::frog::Frog;
 pub use crate::instruction::Instruction;
 pub use crate::pond::Pond;
-
-pub enum ExecutionState {
-    Running,
-    Halted,
-    Error(String),
-    StepLimitReached,
-}
+pub use interpreter::Interpreter;
+pub use parser::parse_input;
 
 #[derive(Clone, Debug)]
 pub struct ExecutionSnapshot {

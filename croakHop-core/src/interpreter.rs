@@ -3,6 +3,21 @@ use crate::*;
 
 pub const ACCELERATION_FACTOR: isize = 2;
 
+#[derive(Eq, PartialEq)]
+pub enum StepResult {
+    Continue,
+    Halted,
+    Error(String),
+}
+
+#[derive(Eq, PartialEq)]
+pub enum ExecutionState {
+    Running,
+    Halted,
+    Error(String),
+    StepLimitReached,
+}
+
 pub struct Interpreter {
     pub p: Pond,
     pub f: Frog,
@@ -26,7 +41,7 @@ impl Interpreter {
             f: nf,
             out: vec![],
             steps: 0,
-            state: crate::ExecutionState::Running,
+            state: ExecutionState::Running,
             history: vec![],
         };
         interpreter.save_snapshot(Instruction::Empty);
@@ -46,10 +61,11 @@ impl Interpreter {
         };
         self.history.push(snapshot);
     }
-    pub fn step(&mut self) -> bool {
+    pub fn step(&mut self) -> StepResult {
         self.steps += 1;
         hop(&mut self.f, &self.p);
-        let ctile: Instruction = self.p.p_grid[to_idx(&self.f, &self.p)];
+        let idx = to_idx(&self.f, &self.p);
+        let ctile: Instruction = self.p.p_grid[idx];
         match ctile {
             Instruction::Empty => {}
             Instruction::Turn => {
@@ -149,21 +165,35 @@ impl Interpreter {
                 self.out
                     .push((self.f.lp_stack.pop().unwrap_or(0) as u8 as char).to_string());
             }
+            Instruction::Flipper => self.p.p_grid[idx] = Instruction::Turn,
             Instruction::Halt => {
                 self.save_snapshot(ctile);
-                return false;
+                return StepResult::Halted;
             }
         }
         self.save_snapshot(ctile);
-        true
+        StepResult::Continue
     }
+
+    pub fn undo(&mut self) -> StepResult {
+        //Ill have to do this at some point ughhh
+        StepResult::Continue
+    }
+
     pub fn run(&mut self, steps_limit: usize, verbose: bool) {
-        let mut running = true;
-        while self.steps < steps_limit {
+        let mut running = StepResult::Continue;
+        while self.steps < steps_limit && self.state == ExecutionState::Running {
             running = self.step();
-            if !running {
-                self.state = crate::ExecutionState::Halted;
-                break;
+            match &running {
+                StepResult::Halted => {
+                    self.state = ExecutionState::Halted;
+                    break;
+                }
+                StepResult::Error(e) => {
+                    self.state = ExecutionState::Error(format!("Step Error: {}", e));
+                    break;
+                }
+                StepResult::Continue => {}
             }
             if verbose {
                 println!(
@@ -173,8 +203,8 @@ impl Interpreter {
                 to_outpt(&self.f, &self.p);
             }
         }
-        if (self.steps >= steps_limit && running) {
-            self.state = crate::ExecutionState::StepLimitReached;
+        if (self.steps >= steps_limit && running == StepResult::Continue) {
+            self.state = ExecutionState::StepLimitReached;
         }
         for i in &self.out {
             print!("{}", i);
