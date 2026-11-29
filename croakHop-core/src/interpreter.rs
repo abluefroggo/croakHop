@@ -1,6 +1,16 @@
+use crate::instruction::Instruction;
 use crate::*;
 
 pub const ACCELERATION_FACTOR: isize = 2;
+
+pub struct Interpreter {
+    pub p: Pond,
+    pub f: Frog,
+    pub out: Vec<String>,
+    pub steps: usize,
+    pub state: ExecutionState,
+    pub history: Vec<ExecutionSnapshot>,
+}
 
 impl Interpreter {
     pub fn new(p: Pond) -> Self {
@@ -39,9 +49,8 @@ impl Interpreter {
     pub fn step(&mut self) -> bool {
         self.steps += 1;
         hop(&mut self.f, &self.p);
-        let ctile: char = self.p.p_grid[to_idx(&self.f, &self.p)];
-        let ins: Instruction = Instruction::from_char(ctile);
-        match ins {
+        let ctile: Instruction = self.p.p_grid[to_idx(&self.f, &self.p)];
+        match ctile {
             Instruction::Empty => {}
             Instruction::Turn => {
                 let old_dx = self.f.dx;
@@ -141,11 +150,11 @@ impl Interpreter {
                     .push((self.f.lp_stack.pop().unwrap_or(0) as u8 as char).to_string());
             }
             Instruction::Halt => {
-                self.save_snapshot(ins);
+                self.save_snapshot(ctile);
                 return false;
             }
         }
-        self.save_snapshot(ins);
+        self.save_snapshot(ctile);
         true
     }
     pub fn run(&mut self, steps_limit: usize, verbose: bool) {

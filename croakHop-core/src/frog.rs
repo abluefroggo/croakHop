@@ -1,5 +1,13 @@
 use crate::*;
 
+pub struct Frog {
+    pub x: isize,
+    pub y: isize,
+    pub dx: isize,
+    pub dy: isize,
+    pub lp_stack: Vec<i64>,
+}
+
 impl Frog {
     pub fn new() -> Self {
         Self {
