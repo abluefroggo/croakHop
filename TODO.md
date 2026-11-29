@@ -1,2 +1,5 @@
 - [x] flipping tile (frog changes what tile does)
 - [ ] clap or something similar to make cli arguments cleaner
+- [x] fix wall bounce (yea i made a todo and checked it off on the same commit :p)
+- [ ] make the undo function work
+- [ ] further compartmentalize
