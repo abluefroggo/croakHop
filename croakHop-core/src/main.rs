@@ -25,6 +25,12 @@ fn main() -> () {
     let content = fs::read_to_string(path).expect("File read error");
     println!("{content}");
     let pond = parse_input(&content);
-    let mut interpreter = Interpreter::new(pond);
-    interpreter.run(steps_lim, verbose);
+    let mut interpreter;
+    match pond {
+        Ok(p) => {
+            interpreter = Interpreter::new(p);
+            interpreter.run(steps_lim, verbose);
+        }
+        Err(e) => println!("Parsing failed: {}", e),
+    }
 }

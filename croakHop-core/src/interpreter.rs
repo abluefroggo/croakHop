@@ -1,5 +1,7 @@
 use crate::*;
 
+pub const ACCELERATION_FACTOR: isize = 2;
+
 impl Interpreter {
     pub fn new(p: Pond) -> Self {
         let nf: Frog = Frog {
@@ -35,6 +37,7 @@ impl Interpreter {
         self.history.push(snapshot);
     }
     pub fn step(&mut self) -> bool {
+        self.steps += 1;
         hop(&mut self.f, &self.p);
         let ctile: char = self.p.p_grid[to_idx(&self.f, &self.p)];
         let ins: Instruction = Instruction::from_char(ctile);
@@ -74,8 +77,8 @@ impl Interpreter {
                 }
             }
             Instruction::Accelerate => {
-                self.f.dx *= 2;
-                self.f.dy *= 2;
+                self.f.dx *= ACCELERATION_FACTOR;
+                self.f.dy *= ACCELERATION_FACTOR;
             }
             Instruction::Duplicate => {
                 let t = self.f.lp_stack.last().copied().unwrap_or(0);
@@ -149,7 +152,6 @@ impl Interpreter {
         let mut running = true;
         while self.steps < steps_limit {
             running = self.step();
-            self.steps += 1;
             if !running {
                 self.state = crate::ExecutionState::Halted;
                 break;

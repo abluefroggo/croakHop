@@ -11,6 +11,8 @@ Every hop, froggo goes through this process:
  - Hitting a wall reverses direction: if destination is outside pond, frog reverses relavent direction axis. Then frog goes to the adjacent valid cell.
  - Hitting a corner reverses both direction axis.
  - When stack is empty frog defaults values to zero.
+ - When a froggo has a velocity greater than one, will do destination only execution (for now :3)
+ - Only one froggo and one starting square is allowed (for now :3)
 
  | Tile | Action |
 | :--- | :--- |
