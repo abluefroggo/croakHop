@@ -36,29 +36,37 @@ pub fn to_idx(f: &Frog, p: &Pond) -> usize {
     f.y as usize * p.col + f.x as usize
 }
 
+fn bounce(mut pos: isize, mut vel: isize, len: isize) -> (isize, isize) {
+    if len <= 0 {
+        return (0, vel);
+    }
+    if len == 1 {
+        return (0, if vel == 0 { 0 } else { -vel });
+    }
+    let max = len - 1;
+    while true {
+        if pos < 0 {
+            pos = -pos;
+            vel = -vel;
+        } else if pos > max {
+            pos = 2 * max - pos;
+            vel = -vel;
+        } else {
+            break;
+        }
+    }
+    (pos, vel)
+}
+
 pub fn hop(f: &mut Frog, p: &Pond) -> () {
-    let rmx;
     f.x += f.dx;
-    if f.x >= p.col as isize {
-        rmx = f.x - (p.col as isize - 1);
-        f.x = p.col as isize - 1 - rmx;
-        f.dx = -f.dx;
-    } else if f.x < 0 {
-        rmx = f.x.abs();
-        f.x = 0 + rmx;
-        f.dx = -f.dx;
-    }
-    let rmy;
     f.y += f.dy;
-    if f.y >= p.row as isize {
-        rmy = f.y - (p.row as isize - 1);
-        f.y = p.row as isize - 1 - rmy;
-        f.dy = -f.dy;
-    } else if f.y < 0 {
-        rmy = f.y.abs();
-        f.y = 0 + rmy;
-        f.dy = -f.dy;
-    }
+    let (nx, ndx) = bounce(f.x, f.dx, p.col as isize);
+    let (ny, ndy) = bounce(f.y, f.dy, p.row as isize);
+    f.x = nx;
+    f.y = ny;
+    f.dx = ndx;
+    f.dy = ndy;
 }
 
 pub fn to_outpt(f: &Frog, p: &Pond) -> () {

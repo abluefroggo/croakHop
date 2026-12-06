@@ -61,6 +61,7 @@ impl Interpreter {
         };
         self.history.push(snapshot);
     }
+
     pub fn step(&mut self) -> StepResult {
         self.steps += 1;
         hop(&mut self.f, &self.p);
@@ -176,6 +177,26 @@ impl Interpreter {
     }
 
     pub fn undo(&mut self) -> StepResult {
+        if self.history.len() <= 1 {
+            return StepResult::Error("UndoBoundsError".to_string());
+        }
+        let snapshot: ExecutionSnapshot = self.history.pop().unwrap();
+        if snapshot.instruction == Instruction::Flipper {
+            let idx = snapshot.y as usize * self.p.col + snapshot.x as usize;
+            self.p.p_grid[idx] = Instruction::Flipper;
+        }
+
+        if let Some(prev) = self.history.last() {
+            self.steps = prev.step;
+            self.f.x = prev.x;
+            self.f.y = prev.y;
+            self.f.dx = prev.dx;
+            self.f.dy = prev.dy;
+            self.f.lp_stack = prev.stack.clone();
+            self.out = prev.output.clone();
+            self.state = ExecutionState::Running;
+        }
+
         StepResult::Continue
     }
 
