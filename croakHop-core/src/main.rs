@@ -1,3 +1,4 @@
+mod cli_debugger;
 use croakhop_core::*;
 use parser::parse_input;
 use std::env;
@@ -5,15 +6,19 @@ use std::fs;
 
 fn main() -> () {
     let mut verbose = false;
+    let mut debug = false;
     let mut args: Vec<String> = env::args().collect();
 
     for arg in &args {
         if arg.as_str() == "--verbose" {
             verbose = true;
         }
+        if arg.as_str() == "--debug" {
+            debug = true;
+        }
     }
 
-    args.retain(|a| a != "--verbose");
+    args.retain(|a| a != "--verbose" && a != "--debug");
 
     let path = args.get(1).expect(".frog file not specified");
     let mut steps_lim: usize = 100;
@@ -30,7 +35,12 @@ fn main() -> () {
     match pond {
         Ok(p) => {
             interpreter = Interpreter::new(p);
-            interpreter.run(steps_lim, verbose);
+
+            if debug {
+                cli_debugger::app::Debugger::new(interpreter).start();
+            } else {
+                interpreter.run(steps_lim, verbose);
+            }
         }
         Err(e) => println!("Parsing failed: {}", e),
     }
