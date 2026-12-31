@@ -15,9 +15,18 @@ Read [LANGUAGE_SPEC.md](./LANGUAGE_SPEC.md) to see language specifications.
 This was one of my first projects ever in Rust! Came from a cpp background, its different and cool :3. Learned a lot of rust syntax and variables, as well as features of Rust's standard library.
 
 ### Running
-Go to [releases page](https://github.com/abluefroggo/croakHop/releases/tag/croakhop_prerelease)! no dependencies.
+#### Releases
+Go to [releases page](https://github.com/abluefroggo/croakHop/releases/tag/croakhop_prerelease), and download the croakhop_core file! 
+then make executable:
+``` bash
+chmod +x croakhop_core
+```
+then run! see CLI options section below.
+
+no dependencies.
 Currently only available for MacOS Apple Silicon :c
 
+#### Self compile
 or you could complile yourself!
 ``` bash
 git clone https://github.com/abluefroggo/croakHop
@@ -40,7 +49,7 @@ for example,
 ``` bash
 cargo run -- hello.frog 500 --verbose
 #or
-./croakhop-0.0.1-macos-arm64 hello.frog 500 --verbose
+./croakhop_core hello.frog 500 --verbose
 ```
 
 ### Features
