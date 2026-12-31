@@ -1,6 +1,7 @@
 <img src="croakhop.png" alt="croakhop banner" width="700">
 
 # CroakHop
+I know, so original :p
 Stack based 2D esoteric programming language where a frog hops across a lilypad grid, croaking out values. Inspired by grid based programming languages like Befunge. Executes the instruction on the grid it lands on.  
 
 Frog has direction, velocity, and own stack of values (aka flies :p). Depending on the instruciton, could change direction, accelerate, manipulate stack, or output.
