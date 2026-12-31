@@ -15,7 +15,7 @@ Read [LANGUAGE_SPEC.md](./LANGUAGE_SPEC.md) to see language specifications.
 This was one of my first projects ever in Rust! Came from a cpp background, its different and cool :3. Learned a lot of rust syntax and variables, as well as features of Rust's standard library.
 
 ### Running
-Go to releases page! no dependencies.
+Go to [releases page](https://github.com/abluefroggo/croakHop/releases/tag/croakhop_prerelease)! no dependencies.
 Currently only available for MacOS Apple Silicon :c
 
 or you could complile yourself!
@@ -31,16 +31,16 @@ Example program: [hello world](croakHop-core/helloworld.frog)
 [Demo video](https://www.youtube.com/watch?v=Ad2f1jOO7U4)
 
 ### CLI options
-{filename}.frog - path to the croakhop source file
-steps_limit - max amount of execution steps, defaults to 100
-`--verbose` - print frog position and velocity during execution
-`--debug` - launches interactive cli debugger
+{filename}.frog - path to the croakhop source file  
+steps_limit - max amount of execution steps, defaults to 100  
+`--verbose` - print frog position and velocity during execution  
+`--debug` - launches interactive cli debugger  
 
 for example,
 ``` bash
 cargo run -- hello.frog 500 --verbose
 #or
-./croakhop-macos-arm64 hello.frog 500 --verbose
+./croakhop-0.0.1-macos-arm64 hello.frog 500 --verbose
 ```
 
 ### Features
